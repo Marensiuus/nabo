@@ -73,7 +73,7 @@ html,body{height:100%}body{margin:0;background:#05070a;overflow:hidden}
 </div>
 <button class="btn" onClick="{{ toVerify }}">Get started</button>
 <button class="btn ghost" onClick="{{ startDemo }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>Watch a 40-second demo</button>
-<p class="small" style="text-align: center">Free for students. Only verified students can join.</p>
+<p class="small" style="text-align: center">Free to join. Make your account in a minute.</p>
 </div>
 </div>
 </sc-if>
@@ -82,17 +82,19 @@ html,body{height:100%}body{margin:0;background:#05070a;overflow:hidden}
 <form class="scr" onSubmit="{{ doVerify }}">
 <button type="button" class="back" aria-label="Back" onClick="{{ back }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
 <span class="tag" style="background: #DDF8E6; color: var(--mt); align-self: flex-start">Step 2 of 3</span>
-<h1 class="h1">Confirm you are a student</h1>
-<p class="sub">Everyone here is verified, so you know who you are meeting.</p>
-<label class="lbl" for="em">University email</label>
-<input id="em" class="inp" type="email" placeholder="{{emailHint}}" value="{{email}}" onChange="{{ onEmail }}" autocomplete="email">
-<label class="lbl" for="cd">6-digit code</label>
-<input id="cd" class="inp" inputmode="numeric" maxlength="6" placeholder="000000" value="{{code}}" onChange="{{ onCode }}" style="letter-spacing: .4em; font-size: 20px">
-<p class="small">We send the code to your university email. It expires after 10 minutes. In this prototype any 6 digits work.</p>
+<h1 class="h1">Make your account</h1>
+<p class="sub">It takes a minute. Then you can join plans and meet people.</p>
+<label class="lbl" for="nm">Your name</label>
+<input id="nm" class="inp" placeholder="First name" value="{{name}}" onChange="{{ onName }}" autocomplete="given-name">
+<label class="lbl" for="em">Email</label>
+<input id="em" class="inp" type="email" placeholder="you@example.com" value="{{email}}" onChange="{{ onEmail }}" autocomplete="email">
+<label class="lbl" for="cd">Password</label>
+<input id="cd" class="inp" type="password" placeholder="At least 8 characters" value="{{code}}" onChange="{{ onCode }}" autocomplete="new-password">
+<p class="small">In this prototype any email and password work.</p>
 <sc-if value="{{ vErr }}" hint-placeholder-val="{{ false }}"><p class="err" role="alert">{{vErr}}</p></sc-if>
 <div style="flex: 1"></div>
-<button class="btn" type="submit">Verify and continue</button>
-<label class="btn ghost">Use my admission letter instead<input class="vh" type="file" accept=".pdf,image/*" onChange="{{ onLetter }}"></label>
+<button class="btn" type="submit">Create account</button>
+<button type="button" class="btn ghost" onClick="{{ doLogin }}">I already have an account</button>
 </form>
 </sc-if>
 
@@ -246,7 +248,7 @@ html,body{height:100%}body{margin:0;background:#05070a;overflow:hidden}
 </div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><b style="font-size: 16px">{{displayName}}</b><sc-if value="{{ verified }}" hint-placeholder-val="{{ true }}"><span class="tag" style="background: #DDF8E6; color: var(--mt)">Verified student</span></sc-if></div>
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><b style="font-size: 16px">{{displayName}}</b><sc-if value="{{ verified }}" hint-placeholder-val="{{ true }}"><span class="tag" style="background: #DDF8E6; color: var(--mt)">Verified</span></sc-if></div>
 <span class="small">Exchange student in {{city}}</span>
 <sc-if value="{{ bio }}" hint-placeholder-val="{{ false }}"><p style="font-size: 14px; line-height: 1.45; white-space: pre-line; margin-top: 4px">{{bio}}</p></sc-if>
 <sc-if value="{{ noBio }}" hint-placeholder-val="{{ true }}"><button class="small" onClick="{{ toEdit }}" style="background: none; border: 0; padding: 4px 0; text-align: left; color: #6E7891; cursor: pointer; font-family: inherit">Add a bio so people know who they are meeting</button></sc-if>
@@ -442,7 +444,7 @@ html,body{height:100%}body{margin:0;background:#05070a;overflow:hidden}
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ bWhens }}" as="w" hint-placeholder-count="3"><button class="{{w.cls}}" onClick="{{ w.pick }}">{{w.name}}</button></sc-for></div>
 <p class="lbl">How far will you walk?</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ bDists }}" as="w" hint-placeholder-count="3"><button class="{{w.cls}}" onClick="{{ w.pick }}">{{w.name}}</button></sc-for></div>
-<div class="card" style="padding: 12px 14px; display: flex; gap: 10px; font-size: 13px; line-height: 1.45; color: #3A4358"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none; color: var(--mt)"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg><span>You only meet verified students, always in a public café. Your exact location is never shown, only the distance.</span></div>
+<div class="card" style="padding: 12px 14px; display: flex; gap: 10px; font-size: 13px; line-height: 1.45; color: #3A4358"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none; color: var(--mt)"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg><span>You only meet people with a Nabo account, always in a public café. Your exact location is never shown, only the distance.</span></div>
 <div style="flex: 1"></div>
 <button class="btn" onClick="{{ bSearch }}">Find a coffee buddy</button>
 </sc-if>
@@ -959,7 +961,7 @@ class Component extends DCLogic {
     const add = (arr, x) => arr.indexOf(x) > -1 ? arr : arr.concat(x);
     const steps = [
       ['Welcome. Pick your city and get started.', () => ({ screen: 'welcome', city: 'Oslo', hist: [] })],
-      ['Only verified students: university email and a 6-digit code.', () => ({ screen: 'verify', email: 'ana@student.uio.no', code: '482913' })],
+      ['Make your account: name, email and a password.', () => ({ screen: 'verify', name: 'Ana', email: 'ana@example.com', code: 'nabo2026' })],
       ['Pick a few interests to tune the feed.', () => ({ screen: 'interests', verified: true })],
       ['Discover small plans for the next 7 days, and see which friends are going.', () => ({ screen: 'discover', filter: 'All', hist: [] })],
       ['Open a plan: time, meeting point, host and who is going.', () => ({ screen: 'activity', sel: 'hike', hist: ['discover'] })],
@@ -989,9 +991,8 @@ class Component extends DCLogic {
     return {
       cats: { Outdoors: { band: '#C9F5D7', tag: 't-out' }, Social: { band: '#F1EAFF', tag: 't-soc' }, Language: { band: '#FFEFA8', tag: 't-lang' }, Culture: { band: '#FFDCC2', tag: 't-cul' } },
       interests: ['Hiking', 'Skiing', 'Coffee', 'Board games', 'Sauna', 'Football', 'Language cafe', 'Photography', 'Cooking', 'Climbing', 'Running', 'Live music', 'Museums', 'Movie night'],
-      hints: { Oslo: 'name@student.uio.no', Trondheim: 'name@stud.ntnu.no', Bergen: 'name@student.uib.no' },
       starters: [{ cat: 'Social', title: 'Board game evening' }, { cat: 'Outdoors', title: 'Walk to a viewpoint' }, { cat: 'Language', title: 'Language swap over coffee' }],
-      reasons: ['Harassment or bullying', 'Unsafe meeting place', 'Spam or a scam', 'Fake student profile', 'Something else'],
+      reasons: ['Harassment or bullying', 'Unsafe meeting place', 'Spam or a scam', 'Fake profile', 'Something else'],
       again: ['Marta', 'Luca', 'Aiko', 'Jonas', 'Sofie'],
       places: [
         { id: 'p1', type: 'Cafés', name: 'Library café', price: 'Coffee 25 kr with student card', label: '25 kr', x: 150, y: 262, dist: '300 m', info: 'Quiet, lots of sockets, open late on weekdays.' },
@@ -1166,13 +1167,14 @@ class Component extends DCLogic {
       taste: cityActs.length ? mk(cityActs.find((a) => a.id === 'sauna') || cityActs[0]) : { when: 'This week', cat: 'Social', tagCls: 'tag t-soc', title: 'Be the first to host a plan here', spots: 'New city, open invitation' },
       cities: ['Oslo', 'Trondheim', 'Bergen'].map((c) => ({ name: c, cls: 'chip city' + (s.city === c ? ' on' : ''), pick: () => set({ city: c, filter: 'All' }) })),
       toVerify: () => go(s.verified ? 'discover' : 'verify'),
-      email: s.email, code: s.code, emailHint: D.hints[s.city], vErr: s.vErr,
-      onEmail: (e) => set({ email: e.target.value, vErr: '' }), onCode: (e) => set({ code: e.target.value.replace(/\D/g, '').slice(0, 6), vErr: '' }),
+      email: s.email, code: s.code, vErr: s.vErr,
+      onEmail: (e) => set({ email: e.target.value, vErr: '' }), onCode: (e) => set({ code: e.target.value, vErr: '' }),
       doVerify: (e) => { e.preventDefault();
-        if (!/^[^@\s]+@[^@\s]+\.no$/i.test(s.email.trim())) return set({ vErr: 'Use your university email. It ends in .no.' });
-        if (!/^\d{6}$/.test(s.code)) return set({ vErr: 'Enter the 6-digit code from the email.' });
+        if (!s.name.trim()) return set({ vErr: 'Add your first name.' });
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s.email.trim())) return set({ vErr: 'Check your email address.' });
+        if (s.code.length < 8) return set({ vErr: 'Use at least 8 characters in your password.' });
         go('interests', { verified: true }); },
-      onLetter: (e) => { const f = e.target.files && e.target.files[0]; if (f) { go('interests', { verified: true }); say('Admission letter received: ' + f.name); } },
+      doLogin: () => { go('discover', { verified: true, hist: [] }); say('Welcome back.'); },
       interestChips: D.interests.map((x) => { const on = s.interests.indexOf(x) > -1; return { name: x, on, cls: 'chip' + (on ? ' on' : ''), toggle: () => set({ interests: toggleIn(s.interests, x) }) }; }),
       pickedText: n < 3 ? 'Pick ' + (3 - n) + ' more to continue.' : n + ' picked. You can change these later in your profile.',
       tooFew: n < 3, toDiscover: () => tab('discover'),
@@ -1298,7 +1300,7 @@ class Component extends DCLogic {
       onName: val('name'), onBio: val('bio'),
       doneCount: done.filter(Boolean).length, taskCount: done.length, donePct: Math.round(100 * done.filter(Boolean).length / done.length),
       checklist: [
-        ['Verify you are a student', 'University email or admission letter', 'Verify', () => go('verify')],
+        ['Confirm your email', 'Tap the link we sent you', 'Confirm', () => go('verify')],
         ['Add a profile photo', 'So people recognise you at the meeting point', 'Add', null],
         ['Write a short bio', 'Where you are from and what you like', 'Write', () => go('edit')],
         ['Pick at least 3 interests', 'Fills your feed with plans you will like', 'Pick', () => go('interests')],
