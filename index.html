@@ -79,7 +79,7 @@ html,body{height:100%}body{margin:0;background:#05070a;overflow:hidden}
 </sc-if>
 
 <sc-if value="{{ isVerify }}" hint-placeholder-val="{{ false }}">
-<form class="scr" onSubmit="{{ doVerify }}">
+<form class="scr" novalidate onSubmit="{{ doVerify }}">
 <button type="button" class="back" aria-label="Back" onClick="{{ back }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
 <span class="tag" style="background: #DDF8E6; color: var(--mt); align-self: flex-start">Step 2 of 3</span>
 <h1 class="h1">Make your account</h1>
