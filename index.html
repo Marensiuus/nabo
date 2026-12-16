@@ -359,7 +359,7 @@ html,body{height:100%}body{margin:0;background:#05070a;overflow:hidden}
 <label class="lbl" for="ht">What are you doing?</label>
 <input id="ht" class="inp" placeholder="Pizza night at the student house" value="{{h.title}}" onChange="{{ hTitle }}">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
-<div style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="hd">Date</label><input id="hd" class="inp" type="date" value="{{h.date}}" onChange="{{ hDate }}"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="hd">Date</label><select id="hd" class="inp" value="{{h.date}}" onChange="{{ hDate }}"><option value="">Pick a day</option><sc-for list="{{ hDays }}" as="o" hint-placeholder-count="14"><option value="{{o.v}}">{{o.label}}</option></sc-for></select></div>
 <div style="display: flex; flex-direction: column; gap: 6px"><label class="lbl" for="hm">Time</label><input id="hm" class="inp" type="time" value="{{h.time}}" onChange="{{ hTime }}"></div>
 </div>
 <label class="lbl" for="hp">Public meeting point</label>
@@ -1311,7 +1311,7 @@ class Component extends DCLogic {
       logout: () => { set({ screen: 'welcome', hist: [], verified: false, email: '', code: '', showSettings: false, delAsk: false }); say('You are logged out.'); },
       delAsk: s.delAsk, delIdle: !s.delAsk, delStart: () => set({ delAsk: true }), delNo: () => set({ delAsk: false }),
       delYes: () => { this.setState(this.fresh()); say('Your account and data are deleted.'); },
-      h: s.h, hErr: s.hErr, hTitle: hv('title'), hDate: hv('date'), hTime: hv('time'), hPlace: hv('place'),
+      h: s.h, hErr: s.hErr, hTitle: hv('title'), hDate: hv('date'), hDays: [...Array(14)].map((_, i) => { const x = new Date(); x.setDate(x.getDate() + i); const v = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); return { v, label: i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : x.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) }; }), hTime: hv('time'), hPlace: hv('place'),
       hLess: () => set({ h: Object.assign({}, s.h, { size: Math.max(3, s.h.size - 1) }) }),
       hMore: () => set({ h: Object.assign({}, s.h, { size: Math.min(20, s.h.size + 1) }) }),
       hSafe: (e) => set({ h: Object.assign({}, s.h, { safe: e.target.checked }), hErr: '' }),
